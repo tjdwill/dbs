@@ -1,4 +1,4 @@
-# !/bin/bash
+#!/bin/bash
 # Must run from top-level project directory
 topLevelProject="$(pwd)"
 
