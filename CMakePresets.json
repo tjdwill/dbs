@@ -2,10 +2,9 @@
   "version": 10,
   "configurePresets": [
     {
-      "name": "default",
-      "generator": "Ninja",
+      "name": "ninja-build",
       "hidden": true,
-      "binaryDir": "${sourceDir}/build",
+      "generator": "Ninja",
       "cacheVariables": {
         "CMAKE_EXPORT_COMPILE_COMMANDS": {
           "type": "BOOL",
@@ -14,8 +13,36 @@
       }
     },
     {
+      "name": "dbs-common",
+      "hidden": true,
+      "description": "Declares configuration variables expected by the DBS build. Inheritors must override accordingly. 3rdparty is specified in a separate preset",
+      "cacheVariables":{
+        "DBS_BUILD_TUTORIALS": {
+          "type": "BOOL",
+          "value" : false
+        }
+      }
+    },
+    {
+      "name": "dbs-3rdparty-base",
+      "hidden": true,
+      "$comment": [
+        "Users must create a preset that inherits from this one, override all parameters with their actual values.",
+        "Note: Due to how BDE works, the relevant 'lib/cmake' directory must be added to CMAKE_PREFIX_PATH as an environment variable." ,
+        "A preset-prefixed environment variable is declared simply to document that BDE is required as a dependency."
+      ],
+      "description": "Declares the variables that must be defined to locate third-party libraries needed to build DBS.",
+      "cacheVariables": {
+        "Qt6_DIR": "",
+        "stduuid_DIR": "",
+        "tomlplusplus_DIR": ""
+      },
+      "environment": {
+        "dbs-3rdparty-base_bde-base-dir": ""
+      }
+    },
+    {
       "name": "vcpkg",
-      "inherits": "default",
       "hidden": true,
       "cacheVariables": {
         "CMAKE_TOOLCHAIN_FILE": {

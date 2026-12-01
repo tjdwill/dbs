@@ -40,6 +40,7 @@ elseif( CMAKE_HOST_WIN32 )
   set( copied_compilation_database ${PROJECT_SOURCE_DIR}/compile_commands.json )
   file( GLOB command_dependencies 
     "CMakeLists.txt"
+    "src/CMakeLists.txt"
     "src/**/CMakeLists.txt" 
     "tutorialSpace/CMakeLists.txt" 
     "CMakeModules/*.cmake"
